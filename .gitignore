@@ -24,3 +24,20 @@ backend/uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# Frontend dependencies and build files
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Secret and local configuration files
+.env.*
+!.env.example
+**/.env
+
+# Personal and temporary test files
+blank-test.pdf
+concurrent-test.pdf
+fake-test.pdf
+oversized-test.pdf
+resume_test.csv

@@ -1,5 +1,5 @@
 import os
-from dotenv import load_dotenv 
+from dotenv import load_dotenv
 from groq import Groq
 
 load_dotenv()
@@ -30,11 +30,11 @@ PROJECT RULES:
 5. If the user asks about PROJECTS, only include items that are explicitly identified as projects in the document.
 
 6. DO NOT treat the following as projects unless the document explicitly identifies them as projects:
-- courses 
+- courses
 - certifications
 - certificates
 - trainig program
-- skills 
+- skills
 - educations
 - internships
 
@@ -70,7 +70,14 @@ ANSWER:
                 "content":prompt
             }
         ],
-        temperature = 0
+        temperature = 0,
+        reasoning_effort="low",
+        max_completion_tokens=2048
     )
 
-    return response.choices[0].message.content 
+    message = response.choices[0].message
+
+    print("Finish reason:", response.choices[0].finish_reason)
+    print("Generated content:", repr(message.content))
+
+    return message.content or ""

@@ -1,24 +1,43 @@
-from sqlalchemy.orm import Session 
-from .search import search_chunks
+from sqlalchemy.orm import Session
+from .search import hybrid_search
+from .models import Document
 
 def retrieve_context(
-    query: str,
-    db: Session,
-    top_k: int = 5
+        query: str,
+        db: Session,
+        user_id: int,
+        top_k: int = 5
 ):
-    results = search_chunks(
+    results = hybrid_search(
         query=query,
         db=db,
+        user_id=user_id,
         top_k=top_k
     )
 
     context = []
+    seen_contents = set()
 
-    for chunk, distance in results:
+    for chunk, score in results:
+        normalized_content = " ".join(
+            (chunk.content or "").split()
+        ).casefold()
+
+        if normalized_content in seen_contents:
+            continue
+
+        seen_contents.add(normalized_content)
+
+        document = db.query(Document).filter(
+            Document.id == chunk.document_id,
+            Document.user_id == user_id
+        ).first()
+
         context.append({
             "content": chunk.content,
             "document_id": chunk.document_id,
-            "distance": float(distance)
+            "document_title": document.title if document else "Unknown document",
+            "relevance_score": float(score)
         })
 
-    return context 
+    return context
