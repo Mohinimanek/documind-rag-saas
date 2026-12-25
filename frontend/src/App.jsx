@@ -7,13 +7,17 @@ function App() {
   const [token, setToken] = useState(
     localStorage.getItem('access_token')
   )
-  const [authPage, setAuthPage] = useState('logiin')
+  const [authPage, setAuthPage] = useState('login')
   function handleLoginSuccess(accessToken){
     localStorage.setItem('access_token', accessToken)
     setToken(accessToken)
   }
   function handleRegisterSuccess() {
     setAuthPage('login')
+  }
+  function handleLogout() {
+    localStorage.removeItem('access_token')
+    setToken(null)
   }
   const[question, setQuestion] = useState('')
   const[file, setFile] = useState(null)
@@ -232,6 +236,10 @@ function App() {
             <strong>DocuMind Workspace</strong>
             <p>Your AI Knowledge assistant</p>
           </div>
+
+          <button type="button" onClick={handleLogout}>
+            Logout
+          </button>
         </div>
       </aside>
 

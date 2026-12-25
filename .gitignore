@@ -41,3 +41,20 @@ concurrent-test.pdf
 fake-test.pdf
 oversized-test.pdf
 resume_test.csv
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary test PDFs
+corrupted.pdf
+empty_test.pdf
+large_test.pdf
+*_test.pdf
+
+# Generated credentials
+generated_token.txt
+
+# Logs
+*.log
